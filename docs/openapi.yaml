@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: Festival Planner API
+  version: 1.0.0
+  description: API для составления программы фестиваля
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/events:
+    get:
+      summary: Получить программу фестиваля
+      responses:
+        '200':
+          description: Список мероприятий, отсортированный по дате и времени
+    post:
+      summary: Добавить мероприятие
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventInput'
+      responses:
+        '201':
+          description: Мероприятие создано
+        '400':
+          description: Ошибка в данных
+  /api/events/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Получить мероприятие по ID
+      responses:
+        '200':
+          description: Мероприятие найдено
+        '404':
+          description: Не найдено
+    put:
+      summary: Изменить мероприятие
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventInput'
+      responses:
+        '200':
+          description: Мероприятие обновлено
+        '400':
+          description: Ошибка в данных
+        '404':
+          description: Не найдено
+    delete:
+      summary: Удалить мероприятие
+      responses:
+        '200':
+          description: Мероприятие удалено
+        '404':
+          description: Не найдено
+components:
+  schemas:
+    EventInput:
+      type: object
+      required: [title, location, date, startTime, endTime, category]
+      properties:
+        title:
+          type: string
+          example: Открытие фестиваля
+        description:
+          type: string
+          example: Торжественное открытие
+        location:
+          type: string
+          example: Главная сцена
+        date:
+          type: string
+          format: date
+          example: '2026-07-10'
+        startTime:
+          type: string
+          example: '10:00'
+        endTime:
+          type: string
+          example: '11:00'
+        category:
+          type: string
+          example: Музыка
