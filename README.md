@@ -50,3 +50,6 @@ Package settings → Change visibility → Public.
 
 В репозитории откройте Settings → Pages и выберите Source: GitHub Actions.
 После push в `main` документация из папки `docs` публикуется автоматически.
+
+
+Test Pul request
