@@ -83,3 +83,10 @@ jobs:
                   context: .
                   push: true
                   tags: ${{ steps.image-name.outputs.image }}:latest
+
+            - name: Build and push database image
+              uses: docker/build-push-action@v6
+              with:
+                  context: database
+                  push: true
+                  tags: ${{ steps.image-name.outputs.image }}-db:latest
